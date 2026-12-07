@@ -1,0 +1,9 @@
+# Sources and publication checks
+
+- Pranav Singh, **expsolve**, https://github.com/brownadder/expsolve (MIT; PyPI `expsolve==0.1.7`). The four validation notebooks are spin-system analogues of the upstream tutorials, rather than replacements for the PDE examples.
+- Danny Goodacre, **magpy**, https://pypi.org/project/magpy/ (MIT; `magpy==1.0.0`), used for the example spin operators.
+- Guannan Chen, Mohammadali Foroozandeh, Chris Budd and Pranav Singh, *Quantum simulation of highly-oscillatory many-body Hamiltonians for near-term devices*, arXiv:2312.08310, https://arxiv.org/abs/2312.08310. The original uploaded MaQnus materials include an MIT license, preserved in [LICENSE-MaQnus.txt](LICENSE-MaQnus.txt).
+- D. L. Goodwin, P. Singh and M. Foroozandeh, *Adaptive optimal control of entangled qubits*, Science Advances 8, eabq4244 (2022), https://doi.org/10.1126/sciadv.abq4244. The interaction/single-spin separation and adaptive solver-ladder concept motivate this extension; its per-interval rule is not the paper's optimal-control algorithm.
+- M. Foroozandeh and P. Singh, *Optimal control of spins by analytical Lie algebraic derivatives*, Automatica 129, 109611 (2021), https://doi.org/10.1016/j.automatica.2021.109611. ESCALADE is related work, not implemented in this forward dynamics package.
+
+The archive intentionally excludes the uploaded research PDFs, original MATLAB code and superseded notebooks. It also avoids redistributing the upstream expsolve package, instead using it as an optional installed dependency. MaQnus's supplied copyright and license notice is retained. A project-wide license for the new contributions has not been chosen on behalf of the contributor(s). Before public release, confirm with Pranav and any other contributors the appropriate license, authorship, citation information and permission to publish. An MIT-compatible license is a natural option, but only rights holders should make that choice.

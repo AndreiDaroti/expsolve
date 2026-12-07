@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expsolve-spin-circuits"
+version = "0.1.0"
+description = "Finite-dimensional Hamiltonian splitting and Qiskit circuit companion to expsolve"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.10"]
+
+[project.optional-dependencies]
+circuits = ["qiskit>=1.0,<3"]
+notebooks = ["jupyterlab>=4", "matplotlib>=3.6", "pandas>=1.5", "nbformat>=5", "nbclient>=0.8"]
+validation = ["qiskit>=1.0,<3", "expsolve==0.1.7", "magpy==1.0.0", "torch>=2", "jupyterlab>=4", "matplotlib>=3.6", "pandas>=1.5", "nbformat>=5", "nbclient>=0.8"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
