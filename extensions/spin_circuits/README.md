@@ -2,6 +2,18 @@
 
 A research extension to [Pranav Singh's expsolve](https://github.com/brownadder/expsolve) for **forward simulation of finite-dimensional spin Hamiltonians** and optional construction of Qiskit circuits. This independently installable companion lives in `extensions/spin_circuits/` in the expsolve fork. It is not an official upstream release and does not change the core `expsolve` package.
 
+## Executed example: adaptive two-spin dynamics
+
+The [adaptive dynamics notebook](notebooks/validation_09_adaptive_dynamics.ipynb) includes fresh saved plots and numerical outputs from a complete clean-kernel run on **9 December 2026**, including its Qiskit checks.
+
+![Adaptive state populations compared with SciPy DOP853, and accumulated phase-aligned state error](assets/adaptive_diagnostics.png)
+
+![Accepted splitting method at each interval and local estimate relative to the acceptance threshold](assets/adaptive_solver_selection.png)
+
+For this driven two-spin example, 32 intervals select Lie–Trotter 3 times, Strang 27 times, and CF42 with Yoshida-4 twice. Final phase-aligned state distance against SciPy DOP853 is approximately **2.02 × 10⁻⁴**. The local disagreement estimate used for acceptance is distinct from this accumulated error and is not a rigorous global error bound. Qiskit results are ideal circuit simulations, not hardware measurements.
+
+The brute-force and split-step notebooks carry explicit partial-execution labels: their static sections passed, while their long driven three-spin sections have not been fully rerun. See the [validation report](docs/validation_report.md) for exact scope.
+
 ## Scope
 
 Given a Hermitian matrix-valued `H(t)`, initial state, duration and time grid, the project implements:
@@ -112,7 +124,7 @@ See [mathematical notes](docs/methods.md) for CF42 stage ordering, the adaptive 
 
 ## Verification status
 
-See [validation report](docs/validation_report.md) for the actual test results and source selection. The NumPy/SciPy core is executable without the optional libraries. Qiskit/expsolve/MagPy integration tests and the four full tutorial notebooks must be run in an environment with those packages; a GitHub Actions workflow is included but has not been run on GitHub here. This is a research review candidate, not a fully certified release.
+See [validation report](docs/validation_report.md) for the actual test results and source selection. The NumPy/SciPy core is executable without the optional libraries. All 31 core and integration tests passed on 8 December 2026. The adaptive notebook was fully executed with Qiskit on 9 December; the four full tutorial notebooks still need complete clean-kernel runs. The extension GitHub Actions workflow has not yet been published or run here. This is a research review candidate, not a fully certified release.
 
 ## Acknowledgements and attribution
 
