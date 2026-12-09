@@ -1,5 +1,11 @@
 # Version audit and validation report
 
+## Saved-output update — 9 December 2026
+
+After the earlier interpreter checks described below, `validation_09_adaptive_dynamics.ipynb` was executed in a **fresh Jupyter Python kernel using nbclient**, with all code cells executed in order, including the optional Qiskit circuit checks. Two additional plotting cells/sections show population agreement and accumulated phase-aligned state distance against SciPy DOP853, plus the selected solver and accepted local estimates. All assertions passed; execution counts, figures and numerical outputs are saved in this notebook. The source run exported `assets/adaptive_diagnostics.png` and `assets/adaptive_solver_selection.png`, which are used in the READMEs.
+
+The brute-force and split-step notebooks retain cleared outputs and now carry visible partial-execution labels. Their successful static-cell checks are not claims of complete driven-case execution. No full outputs have been invented for those notebooks. No hardware or noise simulation is claimed, and the local adaptive estimate is not a rigorous global error guarantee.
+
 ## Verification update — 9 December 2026
 
 The historical preparation record below describes the earlier source review and its original execution environment. Its statements that Qiskit was unavailable apply to that earlier environment, not the current Windows validation environment.
@@ -8,7 +14,7 @@ The historical preparation record below describes the earlier source review and 
 - On 9 December 2026, all code cells of `validation_09_adaptive_dynamics.ipynb` were executed in order in the Python interpreter, including the optional Qiskit circuit section. The checks passed, including candidate selection, local estimate budgeting, step refinement and dense/circuit state agreement. Plotting used a noninteractive backend. This was direct code-cell execution, not a fresh Jupyter-kernel execution.
 - The code cells of `validation_06_brute_force.ipynb` through cell 15 (zero-based indices) passed, covering the one-spin sanity case, static two-spin problem, exact and expsolve references, fixed and adaptive solvers, plotting and static assertions. Its long driven three-spin sections, starting at cell 17, were not rerun in this publication check.
 - The code cells of `validation_07_split_step.ipynb` through cell 21 (zero-based indices) passed, covering the static two-spin comparisons, timing example, one-spin and static three-spin cases, convergence assertions and block equivalence. Its long driven three-spin sections, starting at cell 23, were not rerun in this publication check.
-- All three notebooks passed notebook-format validation and Python syntax checks for every code cell, including the unexecuted driven sections. Published notebook outputs and execution counts remain cleared. Syntax checks do not establish numerical correctness of unexecuted sections.
+- All three notebooks passed notebook-format validation and Python syntax checks for every code cell, including the unexecuted driven sections. At the time of those interpreter checks, published notebook outputs and execution counts remained cleared; the clean-kernel saved-output run below supersedes that status for notebook 09 only. Syntax checks do not establish numerical correctness of unexecuted sections.
 
 The full driven three-spin sections and the remaining tutorial notebooks still need complete clean-kernel execution. No new GitHub Actions run is claimed; the extension workflow has not yet been published as of this update. The historical convergence tables below are retained with their original scope and are not relabelled as fresh 9 December results.
 
