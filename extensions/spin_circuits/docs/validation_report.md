@@ -1,5 +1,13 @@
 # Version audit and validation report
 
+## Original-plot output update — 10 December 2026
+
+The added README gallery and dashboard plots were reverted at the contributor's request. The original experiment and plotting code in notebooks 06, 07 and 09 was restored without numerical changes.
+
+The original cells were then executed directly in Python, with Matplotlib and display outputs captured into the notebook files. This is direct interpreter execution, not a Jupyter-kernel run; kernel startup was unsuccessful in this session. Notebook 09 executed all original code cells, including Qiskit checks, and retains its original solver-selection plot and numerical outputs. Notebook 06 executed its static sections through original zero-based cell 15 and contains 17 saved plots. Notebook 07 executed its static sections through original cell 21 and contains 14 saved plots, including static three-spin convergence. All executed assertions passed, and the plotting and experiment source in each notebook is unchanged from the pre-gallery version.
+
+The long driven three-spin sections of notebooks 06 and 07 were not executed in this run. A short provenance note in each notebook states the saved-output scope; unexecuted cells retain empty outputs. Original references, comparisons and method labels are retained. No new dashboard figures or README gallery assets are included.
+
 ## Verification update — 9 December 2026
 
 The historical preparation record below describes the earlier source review and its original execution environment. Its statements that Qiskit was unavailable apply to that earlier environment, not the current Windows validation environment.
