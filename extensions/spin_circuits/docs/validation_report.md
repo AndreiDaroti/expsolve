@@ -1,5 +1,13 @@
 # Version audit and validation report
 
+## Final-source publication checks — 12 December 2026
+
+The remaining tutorial notebooks 03 and 08 passed nbformat validation and Python syntax checks for every code cell. Notebook 03 executed original code cells 2, 5, 8, 10, 12, 14 and 16, including the two-spin fine expsolve references, matching Qiskit/classical schedules, adaptive comparison and fourth-order convergence assertions. Its two finest observed orders were 4.002058 and 4.000417 for QOALA-S4, and 4.004228 and 4.001032 for CF42-XZY-S4. Notebook 08 executed original code cells 2, 5, 7, 9, 11, 13, 15, 17 and 19, including static observable, inner-product, norm and unitarity assertions. Both selected runs passed without changing numerical or plotting code.
+
+These were direct Python interpreter executions in separate namespaces with a noninteractive Matplotlib backend, not Jupyter-kernel executions. The new source notebooks retain no saved outputs or execution counts. Their long driven three-spin sections were not run; notebook 03's final mixed two-/three-spin assertion cell was also not run. Syntax validation does not establish numerical correctness of those unexecuted sections. An initial local execution attempt stopped on duplicate OpenMP runtime initialization; the successful rerun used sequential MKL, without suppressing the runtime's duplicate-library safeguard.
+
+The extension test suite passed all 31 tests, including Qiskit and expsolve integration, in 18.37 seconds. The included workflow passed YAML and packaging-requirement checks; no GitHub Actions result is claimed here. The final publication adds notebooks 03 and 08 and the extension workflow to both user-owned repositories. Existing notebook 06, 07 and 09 outputs, execution counts and plotting source are unchanged. No README gallery or removed gallery assets are restored.
+
 ## Original-plot output update — 10 December 2026
 
 The added README gallery and dashboard plots were reverted at the contributor's request. The original experiment and plotting code in notebooks 06, 07 and 09 was restored without numerical changes.
